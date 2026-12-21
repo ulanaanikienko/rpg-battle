@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11111d">
+  <title>Королевская битва</title>
+  <!-- styles -->
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="book" viewBox="0 0 24 24">
+      <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 24 24">
+      <path d="M6 4v16l13-8z" fill="currentColor"/>
+    </symbol>
+    <symbol id="pause" viewBox="0 0 24 24">
+      <path d="M5 4h4v16H5zM15 4h4v16h-4z" fill="currentColor"/>
+    </symbol>
+    <symbol id="step" viewBox="0 0 24 24">
+      <path d="M4 5v14l11-7zM20 5v14"/>
+    </symbol>
+    <symbol id="reset" viewBox="0 0 24 24">
+      <path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/>
+    </symbol>
+    <symbol id="scroll" viewBox="0 0 24 24">
+      <path d="M6 16H2V6a3 3 0 0 1 6 0v12a3 3 0 0 0 6 0v-2h8v2a3 3 0 0 1-3 3h-8M5 3h12a3 3 0 0 1 3 3v10M11 8h6m-6 4h4"/>
+    </symbol>
+    <symbol id="shield" viewBox="0 0 24 24">
+      <path d="m12 2 9 3v6q-1 7-9 11-8-4-9-11V5zM12 6v11"/>
+    </symbol>
+    <symbol id="flag" viewBox="0 0 24 24">
+      <path d="M5 22V4q4-3 8-1t7 0v11q-3 2-7 0t-8 1"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 14 12">
+      <path fill="currentColor" stroke="none" d="M2 0h4v2h2V0h4v2h2v4h-2v2h-2v2H8v2H6v-2H4V8H2V6H0V2h2z"/>
+    </symbol>
+    <symbol id="gem" viewBox="0 0 14 12">
+      <path fill="currentColor" stroke="none" d="M5 0h4v2h2v2h2v4h-2v2H9v2H5v-2H3V8H1V4h2V2h2z"/>
+    </symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  </svg>
+
+  <main>
+    <header>
+      <svg class="crest" width="46" height="46" viewBox="0 0 28 28" aria-hidden="true" shape-rendering="crispEdges">
+        <g id="blade">
+          <path fill="#f3b455" d="M1 1h5l15 15-5 5L1 6z"/>
+          <path fill="#fff1ba" d="M1 1h5l14 14-2 3z"/>
+          <path fill="#e79640" d="M22 13h3v3h-2v2h-2v3h-3v2h-2v2h-3v-3h2v-2h2v-3h3v-2h2z"/>
+          <path fill="#a75b40" d="M19 21l2-2 5 5-2 2z"/>
+          <path fill="#ffda85" d="M23 23h4v4h-4z"/>
+        </g>
+        <use href="#blade" transform="translate(28 0) scale(-1 1)"/>
+      </svg>
+      <h1>Королевская битва</h1>
+      <button id="help"><svg><use href="#book"/></svg>Правила</button>
+    </header>
+
+    <section class="arena" aria-label="Арена">
+      <div id="field">
+        <div class="status">
+          <span><svg><use href="#flag"/></svg><b id="round">Раунд 1</b></span>
+          <span><svg><use href="#heart"/></svg><b id="alive">В бою 6 из 6</b></span>
+        </div>
+        <div id="actors" aria-hidden="true"></div>
+        <strong id="winner" role="status" hidden></strong>
+      </div>
+      <div class="controls">
+        <button id="auto"><svg><use href="#play"/></svg><span>Начать бой</span></button>
+        <button id="once"><svg><use href="#step"/></svg>Один ход</button>
+        <button id="restart" title="Сбросить бой" aria-label="Сбросить бой"><svg><use href="#reset"/></svg></button>
+        <div id="speed" role="group" aria-label="Скорость боя">
+          <span>Скорость</span>
+          <button aria-pressed="true" data-speed="1">1×</button>
+          <button aria-pressed="false" data-speed="2">2×</button>
+          <button aria-pressed="false" data-speed="4">4×</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="details">
+      <section>
+        <h2><svg><use href="#shield"/></svg>Бойцы</h2>
+        <div id="roster"></div>
+      </section>
+      <section class="history">
+        <h2><svg><use href="#scroll"/></svg>Журнал боя</h2>
+        <ol id="log" aria-label="События боя" tabindex="0"></ol>
+      </section>
+    </div>
+
+    <noscript>Включите JavaScript, чтобы начать поединок.</noscript>
+  </main>
+
+  <template id="card">
+    <button class="fighter">
+      <span class="portrait"><img alt=""><span><b></b><small></small></span><svg><use href="#chevron"/></svg></span>
+      <span class="meter hp">
+        <svg><use href="#heart"/></svg><span><i></i></span><em></em>
+      </span>
+      <span class="meter mp">
+        <svg><use href="#gem"/></svg><span><i></i></span><em></em>
+      </span>
+    </button>
+  </template>
+
+  <dialog aria-labelledby="modal-title">
+    <form method="dialog">
+      <button aria-label="Закрыть" autofocus><svg><use href="#close"/></svg></button>
+    </form>
+    <h2 id="modal-title"></h2>
+    <div id="modal-body"></div>
+  </dialog>
+  <!-- game -->
+</body>
+</html>

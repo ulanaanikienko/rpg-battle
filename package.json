@@ -1,0 +1,33 @@
+{
+  "name": "rpg-battle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Итоговая работа по JavaScript. RPG-персонажи и автоматические поединки",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "jest --runInBand --coverage",
+    "lint": "eslint .",
+    "build": "webpack && node scripts/assemble.js",
+    "check": "npm run lint && npm test && npm run build"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.21",
+    "@babel/preset-env": "^7.29.20",
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^6.1.0",
+    "babel-jest": "^30.5.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "jest": "^30.5.2",
+    "webpack": "^5.114.1",
+    "webpack-cli": "^6.0.1"
+  },
+  "overrides": {
+    "glob": "15.0.9",
+    "minimatch": "11.0.19"
+  }
+}
